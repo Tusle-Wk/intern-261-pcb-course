@@ -1,0 +1,8 @@
+# KiCad temporary, lock & backup files
+*-backups/
+*.lck
+*~
+*.bak
+*.bck
+fp-info-cache
+*.kicad_prl
