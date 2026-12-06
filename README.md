@@ -9,7 +9,7 @@ Board phát triển tự thiết kế xoay quanh **ESP32-P4**, kèm camera MIPI 
   </tr>
 </table>
 
-Đây là project PCB cá nhân của tôi, được thực hiện trong khóa intern thiết kế PCB thuộc MLIoT Lab - Machine Learning & IoT Research tổ chức do ThS. Nguyễn Khánh Lợi chủ nhiệm lab
+Đây là project PCB cá nhân của tôi, được thực hiện trong khóa intern thiết kế PCB thuộc MLIoT Lab - Machine Learning & IoT Research tổ chức do ThS. Nguyễn Khánh Lợi chủ nhiệm lab.
 
 ---
 
@@ -22,7 +22,6 @@ Board phát triển tự thiết kế xoay quanh **ESP32-P4**, kèm camera MIPI 
 - [Ngoại vi và gán chân](#ngoại-vi-và-gán-chân)
 - [Cấu trúc schematic](#cấu-trúc-schematic)
 - [Hình ảnh PCB](#hình-ảnh-pcb)
-- [Nạp firmware](#nạp-firmware)
 - [Cấu trúc repo](#cấu-trúc-repo)
 - [Mở project](#mở-project)
 
@@ -155,22 +154,6 @@ Bố trí linh kiện:
 - Mặt trên chứa các linh kiện lớn: ESP32-P4 ở giữa board, ESP32-C6 phía trên, flash ngay dưới P4, đầu nối camera dọc mép trái, USB-C ở giữa mép dưới, khe microSD ở góc phải dưới.
 - Khoảng 20 mm trên cùng của board để trống cho ăng-ten của ESP32-C6 (vùng cấm đi dây trên cả 4 lớp).
 - Mặt dưới chứa điện trở, tụ lọc, hai cuộn cảm của mạch buck (nằm ngay dưới U3 và U4), polyfuse và chip chống ESD USB.
-
----
-
-## Nạp firmware
-
-**ESP32-P4** (qua cổng USB-C):
-
-1. Cắm USB-C vào máy tính.
-2. Giữ nút **BOOT**, nhấn rồi thả **RESET**, sau đó thả BOOT để vào chế độ download.
-3. Nạp bằng ESP-IDF, ví dụ: `idf.py -p <PORT> flash monitor`.
-
-**ESP32-C6** (qua header J4, cần một mạch USB-UART 3.3 V):
-
-1. Nối GND, TX, RX của USB-UART với J4 theo kiểu nối chéo (TX vào chân 4, RX vào chân 3). Chỉ nối chân 3V3 của J4 khi board chưa được cấp nguồn từ USB-C.
-2. Giữ nút **BOOT của C6** trong lúc reset C6 để vào chế độ download.
-3. Nạp firmware slave ESP-Hosted để C6 làm bộ Wi-Fi/BLE cho P4 qua SDIO.
 
 ---
 
